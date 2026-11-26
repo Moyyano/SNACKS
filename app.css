@@ -132,7 +132,8 @@ section > h2 { margin-top: var(--space-xl); margin-bottom: var(--space-sm); }
 .ruled li span { color: var(--color-muted); }
 .why { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 40ch; }
 
-.actions { display: flex; align-items: center; gap: var(--space-lg); margin-top: var(--space-md); flex-wrap: wrap; }
+.actions { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-md); }
+.actions .btn { padding: 0 var(--space-md); }
 .btn {
   min-height: 48px;
   padding: 0 var(--space-lg);

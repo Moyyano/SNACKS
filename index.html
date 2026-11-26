@@ -144,7 +144,7 @@ function momentoPorHora(){
   if (h < 13) return "manana";
   return "tarde";
 }
-let momento = momentoPorHora(), hambre = "normal", actual = null, vistos = [];
+let momento = momentoPorHora(), hambre = "normal", actual = null, vistos = [], anteriores = [];
 
 function candidatos(){
   let c = SNACKS.filter(s => s.m.includes(momento) && !D.ocultos.includes(s.id));
@@ -166,8 +166,8 @@ function elegir(){
 function pintarAhora(){
   $("#chipsMomento").innerHTML = MOMENTOS.map(([k,t]) => chip("data-m",k,t,k===momento)).join("");
   $("#chipsHambre").innerHTML = HAMBRE.map(([k,t]) => chip("data-h",k,t,k===hambre)).join("");
-  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { momento = b.dataset.m; vistos = []; actual = null; pintarAhora(); });
-  document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { hambre = b.dataset.h; vistos = []; actual = null; pintarAhora(); });
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { momento = b.dataset.m; vistos = []; anteriores = []; actual = null; pintarAhora(); });
+  document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { hambre = b.dataset.h; vistos = []; anteriores = []; actual = null; pintarAhora(); });
   if (!actual || !candidatos().some(s => s.id === actual.id)) elegir();
   if (!actual) { $("#propuesta").innerHTML = `<p class="empty">Has quitado todos los snacks de este momento. Recupéralos en Snacks, abajo del todo.</p>`; return; }
   const s = actual, fav = D.fav.includes(s.id);
@@ -176,6 +176,7 @@ function pintarAhora(){
     <div class="poster"><div class="poster__n">${s.prot}</div><div class="poster__u">gramos de proteína<span>${s.kcal} kcal, unos ${euros(s.eur)}</span></div></div>
     <div class="actions">
       <button type="button" class="btn" id="tomo">Me lo tomo</button>
+      ${anteriores.length ? `<button type="button" class="link" id="anterior">Anterior</button>` : ""}
       <button type="button" class="link" id="otro">Dame otro</button>
       <button type="button" class="icon-btn" id="favAhora" aria-pressed="${fav}" aria-label="Favorito">${ICO_STAR}</button>
     </div>
@@ -185,7 +186,12 @@ function pintarAhora(){
     </dl>
     <p class="why">${esc(s.porque)}</p>
   </article>`;
-  $("#otro").onclick = () => { elegir(); pintarAhora(); };
+  $("#otro").onclick = () => { anteriores.push(s.id); elegir(); pintarAhora(); };
+  if ($("#anterior")) $("#anterior").onclick = () => {
+    // vuelve al último que te enseñó (si lo has quitado mientras tanto, salta al de antes)
+    while (anteriores.length) { const p = porId(anteriores.pop()); if (p && !D.ocultos.includes(p.id)) { actual = p; break; } }
+    pintarAhora();
+  };
   $("#favAhora").onclick = () => { alternarFav(s.id); pintarAhora(); };
   $("#tomo").onclick = () => {
     const d = new Date();
