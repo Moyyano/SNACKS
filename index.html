@@ -164,33 +164,42 @@ function elegir(){
   actual = pool.find(s => (r -= peso(s)) <= 0) || pool[0];
   vistos.push(actual.id);
 }
-// ---------- Dónde comprarlo ----------
-let verDonde = false;
+// ---------- Lo que tienes que comprar ----------
 const TIENDAS = [["ahorramas","Ahorramas","https://www.ahorramas.com/buscador?q="],["aldi","Aldi","https://www.aldi.es/busqueda.html?query="]];
 const prodDe = ing => PRODUCTOS[ING_PRODUCTO[ing]] || {};
-function oferta(ing, t){
-  const [k, nombre, buscar] = t, key = ING_PRODUCTO[ing], p = prodDe(ing)[k];
-  if (!p) {
-    const q = BUSCA_TIENDA[key] || ing.replace(/\s*\(.*\)$/, "");
-    return `<a class="offer offer--none" href="${buscar}${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="offer__shop">${nombre}</span><span class="offer__n">No lo tengo elegido. Buscar “${esc(q)}”</span></a>`;
-  }
-  return `<a class="offer" href="${esc(p.url)}" target="_blank" rel="noopener">
-    <img class="offer__img" src="${esc(p.img)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer">
-    <span class="offer__shop">${nombre}</span>
-    <span class="offer__n">${esc(p.n)}</span>
-    ${p.p != null ? `<span class="offer__p">${euros(p.p)}</span>` : `<span class="offer__p offer__p--none">Precio solo en tienda</span>`}</a>`;
+// el producto recomendado: el más barato con precio; si ninguno tiene precio, el primero que haya
+function mejor(ing){
+  const P = prodDe(ing), ops = TIENDAS.filter(([k]) => P[k]).map(t => ({t, p: P[t[0]]}));
+  if (!ops.length) return {ops};
+  const con = ops.filter(o => o.p.p != null).sort((x, y) => x.p.p - y.p.p);
+  return {ops, best: con[0] || ops[0]};
 }
-function dondeComprar(s){
-  const totales = TIENDAS.map(([k, nombre]) => {
-    let sum = 0, sin = 0; const vistos = new Set();
-    s.ing.forEach(([ing]) => { const key = ING_PRODUCTO[ing]; if (vistos.has(key)) return; vistos.add(key);
-      const p = prodDe(ing)[k]; if (p && p.p != null) sum += p.p; else sin++; });
-    return `<div><dt>Todo en ${nombre}</dt><dd><span class="big">${euros(sum)}</span>${sin ? `<small>sin contar ${sin} cosa${sin>1?"s":""} sin precio</small>` : ""}</dd></div>`;
-  }).join("");
-  return `<section class="donde" id="donde" aria-label="Dónde comprarlo">
-    <dl class="ruled">${totales}</dl>
-    <p class="note">Lo que cuesta el paquete entero, que te dura para varias veces. Precios de las webs de Ahorramas y Aldi del ${PRECIOS_FECHA}; pueden cambiar. Supercor no publica precios en internet.</p>
-    ${s.ing.map(([ing]) => `<div class="buy"><h3 class="buy__ing">${esc(ing)}</h3><div class="buy__row">${TIENDAS.map(t => oferta(ing, t)).join("")}</div></div>`).join("")}
+function filaCompra([ing, cant]){
+  const {ops, best} = mejor(ing), key = ING_PRODUCTO[ing];
+  const cab = `<span class="item__ing">${esc(ing)} <span>${esc(cant)}</span></span>`;
+  if (!best) {
+    const q = BUSCA_TIENDA[key] || ing.replace(/s*(.*)$/, "");
+    return `<li class="item"><span class="item__img item__img--none" aria-hidden="true"></span><div class="item__t">${cab}
+      <span class="item__n">No lo tengo en ninguna tienda.</span>
+      <span class="item__alt">Buscar en ${TIENDAS.map(([k, n, u]) => `<a href="${u}${encodeURIComponent(q)}" target="_blank" rel="noopener">${n}</a>`).join(" o ")}</span></div></li>`;
+  }
+  const otros = ops.filter(o => o !== best);
+  return `<li class="item"><img class="item__img" src="${esc(best.p.img)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer">
+    <div class="item__t">${cab}
+      <a class="item__n" href="${esc(best.p.url)}" target="_blank" rel="noopener">${esc(best.p.n)}</a>
+      <span class="item__p">${best.p.p != null ? euros(best.p.p) : "Precio en tienda"} <span>en ${best.t[1]}</span></span>
+      ${otros.map(o => `<a class="item__alt" href="${esc(o.p.url)}" target="_blank" rel="noopener">En ${o.t[1]}: ${o.p.p != null ? euros(o.p.p) : "precio en tienda"}</a>`).join("")}
+    </div></li>`;
+}
+function comprar(s){
+  let total = 0, sin = 0; const vistos = new Set();
+  s.ing.forEach(([ing]) => { const key = ING_PRODUCTO[ing]; if (vistos.has(key)) return; vistos.add(key);
+    const {best} = mejor(ing); if (best && best.p.p != null) total += best.p.p; else sin++; });
+  return `<section class="compra-snack" aria-labelledby="t-comprar">
+    <h3 id="t-comprar">Lo que tienes que comprar</h3>
+    <ul class="items">${s.ing.map(filaCompra).join("")}</ul>
+    <p class="total"><span>Total, eligiendo lo más barato</span> <b>${euros(total)}</b></p>
+    <p class="note">${sin ? `Sin contar ${sin} cosa${sin>1?"s":""} sin precio. ` : ""}Es lo que cuesta cada paquete entero, que te dura para varias veces. Precios de Ahorramas y Aldi del ${PRECIOS_FECHA}; pueden cambiar.</p>
   </section>`;
 }
 function precioLinea(ing){
@@ -215,15 +224,12 @@ function pintarAhora(){
       <button type="button" class="link" id="otro">Dame otro</button>
       <button type="button" class="icon-btn" id="favAhora" aria-pressed="${fav}" aria-label="Favorito">${ICO_STAR}</button>
     </div>
+    ${comprar(s)}
     <dl class="ruled">
-      <div><dt>Lleva</dt><dd>${ingredientes(s)}</dd></div>
       <div><dt>Cómo</dt><dd>${esc(s.prep)}</dd></div>
     </dl>
     <p class="why">${esc(s.porque)}</p>
-    <button type="button" class="link link--wide" id="dondeBtn" aria-expanded="${verDonde}" aria-controls="donde">${verDonde ? "Ocultar dónde comprarlo" : "Dónde comprarlo y cuánto cuesta"}</button>
-    ${verDonde ? dondeComprar(s) : ""}
   </article>`;
-  $("#dondeBtn").onclick = () => { verDonde = !verDonde; pintarAhora(); if (verDonde) $("#donde").scrollIntoView({behavior:"smooth", block:"start"}); };
   $("#otro").onclick = () => { anteriores.push(s.id); elegir(); pintarAhora(); };
   if ($("#anterior")) $("#anterior").onclick = () => {
     // vuelve al último que te enseñó (si lo has quitado mientras tanto, salta al de antes)
