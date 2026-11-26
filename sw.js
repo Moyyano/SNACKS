@@ -1,7 +1,7 @@
 // Service worker: red primero (la app se actualiza sola), caché si no hay conexión,
 // y avisos push que al tocarlos abren la app en la pestaña indicada ("#hoy", "#plan"...).
-const CACHE = "snacks-v1"; // súbelo cuando cambie la lista de archivos
-const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
+const CACHE = "snacks-v2"; // súbelo cuando cambie la lista de archivos
+const ARCHIVOS = ["./", "index.html", "app.css", "tokens.css", "base.css", "data.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)));

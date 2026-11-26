@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Snacks</title>
+<title>Snacks: qué comer entre horas</title>
+<meta name="description" content="Snacks baratos, sin cocinar y con proteína para comer entre horas.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -11,211 +12,101 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Snacks">
-<meta name="theme-color" content="#16181d">
-<style>
-:root{--bg:#16181d;--card:#20232a;--card2:#2a2e37;--txt:#eef0f3;--mut:#9aa1ad;--acc:#f2a51a;--ok:#4cc38a;--bad:#e5604d}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-html{-webkit-text-size-adjust:100%}
-body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:calc(12px + env(safe-area-inset-top,0px)) calc(88px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
-nav{position:fixed;left:0;right:0;bottom:0;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));background:#111318;border-top:1px solid #2a2e37;display:flex;justify-content:space-around;z-index:5}
-nav button{flex:1;background:none;border:0;color:var(--mut);font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button span{font-size:21px}
-nav button.on{color:var(--acc)}
-input,textarea,select{font-size:16px}
-h1{font-size:26px;margin:8px 0 4px}
-h2{font-size:17px;margin:18px 0 8px}
-p.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{background:var(--card2);color:var(--txt);border:1px solid transparent;border-radius:999px;padding:8px 13px;font-size:14px}
-.chip.on{background:rgba(242,165,26,.15);border-color:var(--acc);color:var(--acc)}
-.btn{background:var(--acc);color:#1a1a1a;border:0;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:600;white-space:nowrap}
-.btn.sec{background:var(--card2);color:var(--txt)}
-.btn.ok{background:var(--ok);color:#0f2a1d}
-.row{display:flex;gap:10px}
-.row .btn{flex:1}
-.snack h3{margin:0 0 6px;font-size:20px;line-height:1.25}
-.datos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.dato{background:var(--card2);border-radius:8px;padding:4px 9px;font-size:13px;color:var(--mut)}
-.dato b{color:var(--txt)}
-.ing{margin:8px 0;padding-left:18px;font-size:15px}
-.ing li{margin:3px 0}
-.porque{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding-left:10px;margin:10px 0}
-.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2a2e37}
-.item:last-child{border-bottom:0}
-.item .t{flex:1;font-size:15px}
-.item .t small{display:block;color:var(--mut);font-size:13px}
-.ico{background:none;border:0;font-size:20px;color:var(--mut);padding:4px 6px}
-.ico.star.on{color:var(--acc)}
-.big{font-size:30px;font-weight:700}
-.tot{display:flex;gap:12px}
-.tot .card{flex:1;text-align:center;margin:0}
-.tot small{color:var(--mut)}
-.check{width:22px;height:22px;accent-color:var(--acc)}
-.tachado .t{text-decoration:line-through;color:var(--mut)}
-textarea{width:100%;min-height:90px;background:var(--card2);color:var(--txt);border:0;border-radius:10px;padding:10px}
-input[type=text]{flex:1;background:var(--card2);color:var(--txt);border:0;border-radius:10px;padding:10px}
-.vacio{color:var(--mut);font-size:14px;text-align:center;padding:16px 0}
-details summary{cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-.oculto{display:none}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#333844;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
-.toast.on{opacity:1}
-</style>
+<meta name="theme-color" content="#2b1a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Chivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 
+<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="#ahora" aria-label="Snacks, inicio" style="text-decoration:none">Snacks</a>
+    <span class="bar__day" id="fecha"></span>
+  </div>
+</header>
+
+<main>
 <!-- AHORA -->
-<section id="ahora">
-  <h1>¿Qué me como?</h1>
-  <p class="sub">Elige el momento y te propongo un snack. Tú pones las comidas y cenas.</p>
-  <div class="chips" id="chipsMomento"></div>
-  <div class="chips" id="chipsHambre"></div>
+<section id="ahora" aria-labelledby="t-ahora">
+  <h1 id="t-ahora">¿Qué me como?</h1>
+  <p class="sub">Elige el momento y te digo un snack. Las comidas y cenas son cosa tuya.</p>
+  <div class="chips" id="chipsMomento" role="group" aria-label="Momento"></div>
+  <div class="chips chips--quiet" id="chipsHambre" role="group" aria-label="Cuánta hambre"></div>
   <div id="propuesta"></div>
 </section>
 
 <!-- LISTA -->
-<section id="lista" class="oculto">
-  <h1>Todos los snacks</h1>
-  <p class="sub">★ para favoritos (salen más y van a la compra). ✕ para no verlo más.</p>
-  <div class="chips" id="chipsLista"></div>
-  <div id="listaSnacks"></div>
-  <button class="btn sec" style="width:100%;margin-top:6px" id="verOcultos"></button>
+<section id="lista" aria-labelledby="t-lista" hidden>
+  <h1 id="t-lista">Todos los snacks</h1>
+  <p class="sub">La estrella los hace favoritos: salen más y van a la compra. La cruz lo quita.</p>
+  <div class="chips chips--quiet" id="chipsLista" role="group" aria-label="Filtrar"></div>
+  <div class="list" id="listaSnacks"></div>
+  <button type="button" class="link link--wide" id="verOcultos"></button>
 </section>
 
 <!-- COMPRA -->
-<section id="compra" class="oculto">
-  <h1>Lista de la compra</h1>
+<section id="compra" aria-labelledby="t-compra" hidden>
+  <h1 id="t-compra">La compra</h1>
   <p class="sub" id="compraSub"></p>
-  <div class="card" id="listaCompra"></div>
-  <div class="row" style="margin-bottom:12px"><input type="text" id="extra" placeholder="Añadir otra cosa…"><button class="btn" id="addExtra">+</button></div>
-  <button class="btn sec" style="width:100%" id="limpiarCompra">Desmarcar todo</button>
+  <div class="list" id="listaCompra"></div>
+  <form class="add" id="formExtra">
+    <label class="visually-hidden" for="extra">Añadir otra cosa</label>
+    <input class="field" type="text" id="extra" name="extra" autocomplete="off" placeholder="Añadir otra cosa">
+    <button class="btn" type="submit" id="addExtra">Añadir</button>
+  </form>
+  <button type="button" class="link" id="limpiarCompra" style="margin-top:var(--space-md)">Desmarcar todo</button>
 </section>
 
 <!-- HOY -->
-<section id="hoy" class="oculto">
-  <h1>Hoy</h1>
-  <p class="sub">Lo que llevas entre horas (valores aproximados).</p>
-  <div class="tot">
-    <div class="card"><div class="big" id="totProt">0</div><small>g proteína</small></div>
-    <div class="card"><div class="big" id="totKcal">0</div><small>kcal</small></div>
+<section id="hoy" aria-labelledby="t-hoy" hidden>
+  <h1 id="t-hoy">Hoy</h1>
+  <p class="sub">Lo que llevas entre horas. Valores aproximados.</p>
+  <div class="day">
+    <div><div class="day__n spot" id="totProt">0</div><div class="label">gramos de proteína</div></div>
+    <div><div class="day__n" id="totKcal">0</div><div class="label">kcal</div></div>
   </div>
-  <h2>Snacks de hoy</h2>
-  <div class="card" id="listaHoy"></div>
-  <h2>Últimos 7 días</h2>
-  <div class="card" id="semana"></div>
+  <h2>Lo que has picado</h2>
+  <div class="list" id="listaHoy"></div>
+  <h2>La semana</h2>
+  <table class="week" id="semana"></table>
   <h2>Si siempre tienes hambre</h2>
-  <div class="card" style="font-size:15px;line-height:1.5">
-    • Que cada snack lleve <b>proteína</b> (15 g o más llena de verdad) y algo con <b>fibra o volumen</b> (fruta, verdura, pan integral).<br>
-    • Bebe un vaso de agua antes: a veces es sed.<br>
-    • Come sentado y sin el móvil: tardas más y llenas antes.<br>
-    • Si entrenas, hambre es normal: tu cuerpo pide para construir músculo. No te quedes con hambre, elige bien qué comes.
-  </div>
+  <ul class="tips">
+    <li>Que cada snack lleve <b>proteína</b>, 15 g o más, y algo con <b>fibra o volumen</b>: fruta, verdura o pan integral.</li>
+    <li>Bebe un vaso de agua antes. A veces es sed.</li>
+    <li>Come sentado y sin el móvil. Tardas más y te llenas antes.</li>
+    <li>Si entrenas, tener hambre es normal: tu cuerpo pide para hacer músculo. No pases hambre, elige bien.</li>
+  </ul>
   <h2>Copia de seguridad</h2>
-  <div class="card">
-    <p class="sub" style="margin-bottom:10px">Tus datos solo viven en este móvil. Copia de vez en cuando y guárdalo en Notas.</p>
-    <button class="btn" style="width:100%;margin-bottom:10px" id="copiar">Copiar mis datos</button>
-    <textarea id="pegar" placeholder="Pega aquí una copia para restaurar"></textarea>
-    <button class="btn sec" style="width:100%;margin-top:8px" id="restaurar">Restaurar copia</button>
+  <div class="well">
+    <p>Tus datos solo viven en este móvil. Copia de vez en cuando y guárdalo en Notas.</p>
+    <button type="button" class="btn" id="copiar">Copiar mis datos</button>
+    <label class="visually-hidden" for="pegar">Copia para restaurar</label>
+    <textarea class="field" id="pegar" name="pegar" placeholder="Pega aquí una copia para restaurar"></textarea>
+    <button type="button" class="link" id="restaurar">Restaurar copia</button>
   </div>
+  <div class="screen" aria-hidden="true"></div>
 </section>
+</main>
 
-<nav>
-  <button data-tab="ahora" class="on"><span>🍌</span>Ahora</button>
-  <button data-tab="lista"><span>📋</span>Snacks</button>
-  <button data-tab="compra"><span>🛒</span>Compra</button>
-  <button data-tab="hoy"><span>📈</span>Hoy</button>
+<nav class="tabs" aria-label="Secciones">
+  <div class="tabs__in">
+    <button type="button" class="tab" data-tab="ahora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Ahora</button>
+    <button type="button" class="tab" data-tab="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Snacks</button>
+    <button type="button" class="tab" data-tab="compra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Compra</button>
+    <button type="button" class="tab" data-tab="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hoy</button>
+  </div>
 </nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="data.js"></script>
 <script>
-// ---------- Catálogo (valores aproximados por ración) ----------
-// momentos: manana = media mañana, tarde = merienda, pre = antes de entrenar, post = después de entrenar, noche = antojo de noche
-const SNACKS = [
- {id:"batido-platano", n:"Queso fresco batido con plátano y canela", m:["tarde","post","noche"], kcal:260, prot:22, eur:1.0,
-  ing:[["Queso fresco batido 0%","1 tarrina (250 g)"],["Plátano","1"],["Canela","al gusto"]],
-  prep:"Corta el plátano encima, canela y listo.", porque:"Mucha proteína lenta y volumen: es de lo que más llena con pocas calorías."},
- {id:"bocata-pavo", n:"Bocadillo integral de pavo y queso fresco", m:["manana","tarde","post"], kcal:330, prot:25, eur:1.2,
-  ing:[["Pan integral (barra o molde)","80 g"],["Pechuga de pavo en lonchas","60 g"],["Queso fresco (tipo Burgos)","40 g"]],
-  prep:"Abre el pan y monta. 1 minuto.", porque:"Pan integral + proteína: energía que dura horas, ideal entre clases."},
- {id:"tortitas-cacahuete", n:"Tortitas de arroz con crema de cacahuete y plátano", m:["pre","tarde"], kcal:300, prot:8, eur:0.6,
-  ing:[["Tortitas de arroz","2"],["Crema de cacahuete 100%","1 cucharada (15 g)"],["Plátano","1"]],
-  prep:"Unta las tortitas y pon el plátano en rodajas.", porque:"Hidratos rápidos para saltar con energía, ligero para el estómago."},
- {id:"yogur-nueces", n:"Yogur alto en proteína con nueces", m:["manana","tarde","noche"], kcal:250, prot:18, eur:1.1,
-  ing:[["Yogur alto en proteína","1"],["Nueces","un puñado (20 g)"]],
-  prep:"Echa las nueces por encima.", porque:"Proteína + grasa buena: sacia mucho rato."},
- {id:"atun-tortitas", n:"Atún con tortitas de maíz y tomates cherry", m:["manana","tarde","post"], kcal:230, prot:26, eur:1.3,
-  ing:[["Atún al natural","1 lata"],["Tortitas de maíz","3"],["Tomates cherry","un puñado"]],
-  prep:"Escurre el atún y ponlo sobre las tortitas.", porque:"Casi pura proteína y crujiente: llena sin pesar."},
- {id:"huevos-fruta", n:"2 huevos cocidos y una pieza de fruta", m:["manana","tarde"], kcal:230, prot:13, eur:0.9,
-  ing:[["Huevos cocidos pelados (ya vienen hechos)","2"],["Manzana, pera o mandarinas","1 pieza"]],
-  prep:"Sal y pimienta a los huevos. Nada más.", porque:"El huevo es de lo más saciante que existe."},
- {id:"kefir-avena", n:"Kéfir con avena y fruta", m:["manana","tarde"], kcal:330, prot:14, eur:0.9,
-  ing:[["Kéfir","1 vaso (250 ml)"],["Copos de avena","30 g"],["Fruta (plátano o frutos rojos)","1 ración"]],
-  prep:"Mezcla en un bol y espera 2 minutos a que la avena se ablande.", porque:"Fibra de la avena + proteína: hambre controlada hasta la comida."},
- {id:"leche-cacao", n:"Leche con cacao y plátano", m:["post","pre"], kcal:280, prot:12, eur:0.6,
-  ing:[["Leche","1 vaso grande (300 ml)"],["Cacao puro o soluble","1 cucharada"],["Plátano","1"]],
-  prep:"Remueve el cacao en la leche. El plátano aparte.", porque:"La recuperación clásica tras entrenar: hidratos + proteína, barata."},
- {id:"hummus-zanahoria", n:"Hummus con zanahorias y pan de pita", m:["manana","tarde"], kcal:330, prot:11, eur:1.0,
-  ing:[["Hummus","60 g"],["Zanahorias baby","un puñado"],["Pan de pita integral","1"]],
-  prep:"Moja y come.", porque:"Mucho volumen y fibra: para cuando tienes hambre de picar."},
- {id:"jamon-pan", n:"Pan con tomate y jamón serrano", m:["manana","tarde","post"], kcal:300, prot:18, eur:1.3,
-  ing:[["Pan (barra o molde)","70 g"],["Tomate triturado o untable","2 cucharadas"],["Jamón serrano","40 g"]],
-  prep:"Tomate, un hilo de aceite si quieres, y el jamón.", porque:"Proteína + hidratos, y sabe a merienda de verdad."},
- {id:"requeson-miel", n:"Requesón con miel y nueces", m:["noche","tarde"], kcal:280, prot:18, eur:1.2,
-  ing:[["Requesón","150 g"],["Miel","1 cucharadita"],["Nueces","15 g"]],
-  prep:"Todo en un bol.", porque:"Proteína de digestión lenta: va bien si te entra hambre por la noche."},
- {id:"platano-almendras", n:"Plátano y un puñado de almendras", m:["pre","manana"], kcal:220, prot:6, eur:0.5,
-  ing:[["Plátano","1"],["Almendras naturales o tostadas","20 g"]],
-  prep:"Llévatelo en la mochila.", porque:"Lo más fácil del mundo para tener energía antes de entrenar."},
- {id:"datiles-yogur", n:"Yogur natural con dátiles", m:["pre"], kcal:250, prot:6, eur:0.8,
-  ing:[["Yogur natural","1"],["Dátiles","4"]],
-  prep:"Trocea los dátiles dentro del yogur.", porque:"Azúcar natural rápido 45-60 min antes de saltar."},
- {id:"batido-brick", n:"Batido alto en proteína (brick) y una fruta", m:["post","tarde"], kcal:250, prot:22, eur:1.4,
-  ing:[["Batido alto en proteína listo para beber","1 brick"],["Fruta","1 pieza"]],
-  prep:"Abrir y beber.", porque:"Lo más rápido si sales del entreno con prisa."},
- {id:"sandwich-cacahuete", n:"Sándwich de crema de cacahuete y plátano", m:["pre","tarde"], kcal:400, prot:13, eur:0.6,
-  ing:[["Pan de molde integral","2 rebanadas"],["Crema de cacahuete 100%","1 cucharada (15 g)"],["Plátano","1/2"]],
-  prep:"Unta, pon el plátano y cierra.", porque:"Energía para un entreno largo. Mejor 1,5-2 h antes."},
- {id:"wrap-pavo", n:"Wrap de pavo, queso batido y espinacas", m:["tarde","post"], kcal:300, prot:25, eur:1.3,
-  ing:[["Tortillas de trigo (wraps)","1"],["Pechuga de pavo en lonchas","60 g"],["Queso fresco batido 0%","2 cucharadas"],["Espinacas o canónigos (bolsa)","un puñado"]],
-  prep:"Unta el queso batido, pavo, hojas y enrolla.", porque:"Mucha proteína en algo que se come en 2 minutos."},
- {id:"dip-verduras", n:"Palitos de pepino y zanahoria con dip de queso batido", m:["noche","manana"], kcal:150, prot:18, eur:0.8,
-  ing:[["Queso fresco batido 0%","150 g"],["Pepino","1/2"],["Zanahorias baby","un puñado"],["Especias (orégano, ajo en polvo)","al gusto"]],
-  prep:"Mezcla el queso con especias y sal. Moja los palitos.", porque:"Para el hambre 'de aburrimiento': mucho volumen, casi sin calorías."},
- {id:"fruta-queso", n:"Mandarinas con queso en lonchas", m:["manana"], kcal:200, prot:13, eur:0.8,
-  ing:[["Mandarinas","2-3"],["Queso en lonchas (light)","2 lonchas"]],
-  prep:"Nada.", porque:"Dulce + salado, y la proteína del queso hace que dure."},
- {id:"surimi-tortitas", n:"Palitos de surimi con tortitas de arroz", m:["manana","tarde"], kcal:200, prot:12, eur:1.0,
-  ing:[["Palitos de surimi","6"],["Tortitas de arroz","2"]],
-  prep:"Abrir y comer.", porque:"Barato, ligero y con proteína."},
- {id:"cereales-leche", n:"Bol de cereales con leche", m:["post","pre"], kcal:330, prot:13, eur:0.6,
-  ing:[["Copos de avena crujientes o cereales integrales","40 g"],["Leche","250 ml"]],
-  prep:"Bol, cereales, leche.", porque:"Recarga rápida de energía después de entrenar."},
- {id:"skyr-frutos", n:"Skyr con frutos rojos y avena", m:["manana","tarde","noche"], kcal:260, prot:20, eur:1.3,
-  ing:[["Skyr","1"],["Frutos rojos congelados","un puñado"],["Copos de avena","20 g"]],
-  prep:"Saca los frutos rojos un rato antes o caliéntalos 30 s. Mezcla.", porque:"Mucha proteína, fibra y sabe a postre."},
- {id:"mejillones-pan", n:"Mejillones en escabeche con pan", m:["manana","tarde"], kcal:280, prot:18, eur:1.5,
-  ing:[["Mejillones en escabeche","1 lata"],["Pan","50 g"]],
-  prep:"Moja pan en la salsa, sin complejos.", porque:"Proteína y hierro, que gastas entrenando."},
- {id:"pistachos-fruta", n:"Pistachos y una pieza de fruta", m:["manana","tarde"], kcal:260, prot:7, eur:0.9,
-  ing:[["Pistachos","30 g"],["Fruta","1 pieza"]],
-  prep:"Pelar pistachos te obliga a comer despacio.", porque:"Ideal para picar mientras estudias."},
- {id:"postre-proteico", n:"Postre alto en proteína (natillas o flan)", m:["noche"], kcal:150, prot:15, eur:1.0,
-  ing:[["Postre alto en proteína","1"]],
-  prep:"Cuchara.", porque:"Antojo de dulce por la noche resuelto con proteína."},
- {id:"barrita-platano", n:"Barrita de cereales y plátano", m:["pre"], kcal:250, prot:4, eur:0.6,
-  ing:[["Barritas de cereales","1"],["Plátano","1"]],
-  prep:"Para comer 20-30 min antes de entrenar.", porque:"Energía ya, sin pesadez en el estómago."},
- {id:"pavo-queso-rollitos", n:"Rollitos de pavo con queso fresco", m:["noche","manana","post"], kcal:180, prot:22, eur:1.2,
-  ing:[["Pechuga de pavo en lonchas","80 g"],["Queso fresco (tipo Burgos)","60 g"]],
-  prep:"Enrolla tiras de queso en cada loncha.", porque:"Casi todo proteína: para el hambre de noche sin pasarte."}
-];
-
-const MOMENTOS = [["manana","☀️ Media mañana"],["tarde","🍪 Merienda"],["pre","⚡ Antes de entrenar"],["post","💪 Después de entrenar"],["noche","🌙 Hambre de noche"]];
+const MOMENTOS = [["manana","Media mañana"],["tarde","Merienda"],["pre","Antes de entrenar"],["post","Después de entrenar"],["noche","Hambre de noche"]];
 const HAMBRE = [["normal","Algo de hambre"],["mucha","Mucha hambre"]];
+const ICO_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const ICO_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICO_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M4 12h11a5 5 0 010 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
 // ---------- Datos ----------
 const KEY = "snacks-datos";
@@ -226,20 +117,25 @@ function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hoyStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const euros = n => n.toFixed(2).replace(".",",")+" €";
 function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),1800); }
 const porId = id => SNACKS.find(s => s.id === id);
+$("#fecha").textContent = new Date().toLocaleDateString("es-ES",{weekday:"long", day:"numeric", month:"short"});
 
 // ---------- Pestañas ----------
 const TABS = ["ahora","lista","compra","hoy"];
 function abrir(tab){
   if (!TABS.includes(tab)) tab = "ahora";
-  TABS.forEach(t => $("#"+t).classList.toggle("oculto", t !== tab));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  TABS.forEach(t => $("#"+t).hidden = t !== tab);
+  document.querySelectorAll(".tab").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   ({ahora:pintarAhora, lista:pintarLista, compra:pintarCompra, hoy:pintarHoy})[tab]();
   window.scrollTo(0,0);
 }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { history.replaceState(null,"","#"+b.dataset.tab); abrir(b.dataset.tab); });
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { history.replaceState(null,"","#"+b.dataset.tab); abrir(b.dataset.tab); });
 window.addEventListener("hashchange", () => abrir(location.hash.slice(1)));
+
+const chip = (attr, k, t, on) => `<button type="button" class="chip" ${attr}="${k}" aria-pressed="${on}">${t}</button>`;
+const ingredientes = s => `<ul>${s.ing.map(i=>`<li><b>${esc(i[0])}</b> <span>${esc(i[1])}</span></li>`).join("")}</ul>`;
 
 // ---------- Ahora ----------
 function momentoPorHora(){
@@ -260,75 +156,79 @@ function elegir(){
   if (!c.length) { actual = null; return; }
   let pool = c.filter(s => !vistos.includes(s.id));
   if (!pool.length) { vistos = []; pool = c.filter(s => !actual || s.id !== actual.id); if (!pool.length) pool = c; }
-  // los favoritos cuentan triple; lo que comiste hoy cuenta menos
+  // los favoritos cuentan triple; lo que ya comiste hoy cuenta menos
   const hoy = D.log.filter(l => l.dia === hoyStr()).map(l => l.id);
   const peso = s => (D.fav.includes(s.id) ? 3 : 1) * (hoy.includes(s.id) ? 0.3 : 1);
   let total = pool.reduce((a,s)=>a+peso(s),0), r = Math.random()*total;
   actual = pool.find(s => (r -= peso(s)) <= 0) || pool[0];
   vistos.push(actual.id);
 }
-function tarjeta(s, conAcciones){
-  return `<div class="card snack">
-    <h3>${esc(s.n)}</h3>
-    <div class="datos"><span class="dato"><b>${s.prot} g</b> proteína</span><span class="dato"><b>${s.kcal}</b> kcal</span><span class="dato">≈ <b>${s.eur.toFixed(2).replace(".",",")} €</b></span></div>
-    <ul class="ing">${s.ing.map(i=>`<li>${esc(i[0])} — <span style="color:var(--mut)">${esc(i[1])}</span></li>`).join("")}</ul>
-    <div style="font-size:15px">👉 ${esc(s.prep)}</div>
-    <div class="porque">${esc(s.porque)}</div>
-    ${conAcciones ? `<div class="row" style="margin-top:12px">
-      <button class="btn sec" id="otro">🔄 Otro</button>
-      <button class="ico star ${D.fav.includes(s.id)?"on":""}" id="favAhora" style="font-size:26px">★</button>
-      <button class="btn ok" id="tomo">✓ Me lo tomo</button></div>` : ""}
-  </div>`;
-}
 function pintarAhora(){
-  $("#chipsMomento").innerHTML = MOMENTOS.map(([k,t]) => `<button class="chip ${k===momento?"on":""}" data-m="${k}">${t}</button>`).join("");
-  $("#chipsHambre").innerHTML = HAMBRE.map(([k,t]) => `<button class="chip ${k===hambre?"on":""}" data-h="${k}">${t}</button>`).join("");
+  $("#chipsMomento").innerHTML = MOMENTOS.map(([k,t]) => chip("data-m",k,t,k===momento)).join("");
+  $("#chipsHambre").innerHTML = HAMBRE.map(([k,t]) => chip("data-h",k,t,k===hambre)).join("");
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { momento = b.dataset.m; vistos = []; actual = null; pintarAhora(); });
   document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { hambre = b.dataset.h; vistos = []; actual = null; pintarAhora(); });
   if (!actual || !candidatos().some(s => s.id === actual.id)) elegir();
-  if (!actual) { $("#propuesta").innerHTML = `<div class="vacio">Has ocultado todos los snacks de este momento. Recupéralos en la pestaña Snacks.</div>`; return; }
-  $("#propuesta").innerHTML = tarjeta(actual, true);
+  if (!actual) { $("#propuesta").innerHTML = `<p class="empty">Has quitado todos los snacks de este momento. Recupéralos en Snacks, abajo del todo.</p>`; return; }
+  const s = actual, fav = D.fav.includes(s.id);
+  $("#propuesta").innerHTML = `<article class="can" aria-live="polite">
+    <h2 class="can__name">${esc(s.n)}</h2>
+    <div class="poster"><div class="poster__n">${s.prot}</div><div class="poster__u">gramos de proteína<span>${s.kcal} kcal, unos ${euros(s.eur)}</span></div></div>
+    <div class="actions">
+      <button type="button" class="btn" id="tomo">Me lo tomo</button>
+      <button type="button" class="link" id="otro">Dame otro</button>
+      <button type="button" class="icon-btn" id="favAhora" aria-pressed="${fav}" aria-label="Favorito">${ICO_STAR}</button>
+    </div>
+    <dl class="ruled">
+      <div><dt>Lleva</dt><dd>${ingredientes(s)}</dd></div>
+      <div><dt>Cómo</dt><dd>${esc(s.prep)}</dd></div>
+    </dl>
+    <p class="why">${esc(s.porque)}</p>
+  </article>`;
   $("#otro").onclick = () => { elegir(); pintarAhora(); };
-  $("#favAhora").onclick = () => { alternarFav(actual.id); pintarAhora(); };
+  $("#favAhora").onclick = () => { alternarFav(s.id); pintarAhora(); };
   $("#tomo").onclick = () => {
     const d = new Date();
-    D.log.push({id:actual.id, dia:hoyStr(d), hora:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")});
-    guardar(); toast("Apuntado en Hoy ✓");
+    D.log.push({id:s.id, dia:hoyStr(d), hora:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")});
+    guardar(); toast("Apuntado en Hoy");
   };
 }
 function alternarFav(id){
   D.fav = D.fav.includes(id) ? D.fav.filter(x => x !== id) : D.fav.concat(id);
-  guardar(); toast(D.fav.includes(id) ? "Añadido a favoritos ★" : "Quitado de favoritos");
+  guardar(); toast(D.fav.includes(id) ? "Añadido a favoritos" : "Quitado de favoritos");
 }
 
 // ---------- Lista ----------
-let filtroLista = "todos", verOcultos = false;
+let filtroLista = "todos", verOcultos = false, abierto = null;
 function pintarLista(){
-  const f = [["todos","Todos"],["fav","★ Favoritos"]].concat(MOMENTOS);
-  $("#chipsLista").innerHTML = f.map(([k,t]) => `<button class="chip ${k===filtroLista?"on":""}" data-f="${k}">${t}</button>`).join("");
+  const f = [["todos","Todos"],["fav","Favoritos"]].concat(MOMENTOS);
+  $("#chipsLista").innerHTML = f.map(([k,t]) => chip("data-f",k,t,k===filtroLista)).join("");
   document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtroLista = b.dataset.f; pintarLista(); });
   let l = SNACKS.filter(s => verOcultos ? D.ocultos.includes(s.id) : !D.ocultos.includes(s.id));
   if (filtroLista === "fav") l = l.filter(s => D.fav.includes(s.id));
   else if (filtroLista !== "todos") l = l.filter(s => s.m.includes(filtroLista));
-  $("#listaSnacks").innerHTML = l.length ? l.map(s => `
-    <details class="card" style="padding:4px 14px">
-      <summary><div class="item" style="border:0">
-        <div class="t">${esc(s.n)}<small>${s.prot} g proteína · ${s.kcal} kcal</small></div>
-        <button class="ico star ${D.fav.includes(s.id)?"on":""}" data-fav="${s.id}">★</button>
-        <button class="ico" data-hide="${s.id}">${verOcultos?"↩︎":"✕"}</button>
-      </div></summary>
-      <ul class="ing">${s.ing.map(i=>`<li>${esc(i[0])} — <span style="color:var(--mut)">${esc(i[1])}</span></li>`).join("")}</ul>
-      <div style="font-size:15px">👉 ${esc(s.prep)}</div>
-      <div class="porque">${esc(s.porque)}</div>
-    </details>`).join("") : `<div class="vacio">${verOcultos ? "No has ocultado ninguno." : filtroLista==="fav" ? "Aún no tienes favoritos. Toca ★ en los que te gusten." : "Nada por aquí."}</div>`;
-  document.querySelectorAll("[data-fav]").forEach(b => b.onclick = e => { e.preventDefault(); alternarFav(b.dataset.fav); pintarLista(); });
-  document.querySelectorAll("[data-hide]").forEach(b => b.onclick = e => {
-    e.preventDefault(); const id = b.dataset.hide;
+  $("#listaSnacks").innerHTML = l.length ? l.map(s => { const open = abierto === s.id; return `
+    <div class="row">
+      <div class="row__head">
+        <button type="button" class="row__open" data-open="${s.id}" aria-expanded="${open}">${esc(s.n)}<small>${s.prot} g de proteína, ${s.kcal} kcal</small></button>
+        <button type="button" class="icon-btn" data-fav="${s.id}" aria-pressed="${D.fav.includes(s.id)}" aria-label="Favorito">${ICO_STAR}</button>
+        <button type="button" class="icon-btn" data-hide="${s.id}" aria-label="${verOcultos?"Recuperar":"Quitar"}">${verOcultos?ICO_BACK:ICO_X}</button>
+      </div>
+      ${open ? `<div class="row__body"><dl class="ruled">
+        <div><dt>Lleva</dt><dd>${ingredientes(s)}</dd></div>
+        <div><dt>Cómo</dt><dd>${esc(s.prep)}</dd></div>
+        <div><dt>Por qué</dt><dd>${esc(s.porque)}</dd></div>
+      </dl></div>` : ""}
+    </div>`; }).join("") : `<p class="empty">${verOcultos ? "No has quitado ninguno." : filtroLista==="fav" ? "Aún no tienes favoritos. Toca la estrella en los que te gusten." : "Nada por aquí."}</p>`;
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { abierto = abierto === b.dataset.open ? null : b.dataset.open; pintarLista(); });
+  document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { alternarFav(b.dataset.fav); pintarLista(); });
+  document.querySelectorAll("[data-hide]").forEach(b => b.onclick = () => {
+    const id = b.dataset.hide;
     D.ocultos = D.ocultos.includes(id) ? D.ocultos.filter(x => x !== id) : D.ocultos.concat(id);
-    guardar(); toast(verOcultos ? "Recuperado" : "Oculto. No volverá a salir."); pintarLista();
+    guardar(); toast(verOcultos ? "Recuperado" : "Quitado. No volverá a salir."); pintarLista();
   });
-  $("#verOcultos").textContent = verOcultos ? "← Volver a la lista" : `Ver ocultos (${D.ocultos.length})`;
-  $("#verOcultos").onclick = () => { verOcultos = !verOcultos; pintarLista(); };
+  $("#verOcultos").textContent = verOcultos ? "Volver a la lista" : `Ver los que has quitado (${D.ocultos.length})`;
+  $("#verOcultos").onclick = () => { verOcultos = !verOcultos; abierto = null; pintarLista(); };
 }
 
 // ---------- Compra ----------
@@ -336,21 +236,20 @@ function pintarCompra(){
   const base = D.fav.length ? SNACKS.filter(s => D.fav.includes(s.id)) : SNACKS.filter(s => !D.ocultos.includes(s.id));
   $("#compraSub").textContent = D.fav.length
     ? `Lo que necesitas para tus ${D.fav.length} favoritos.`
-    : "Marca favoritos (★) y aquí quedará solo lo suyo. Ahora sale todo.";
+    : "Marca favoritos con la estrella y aquí quedará solo lo suyo. Ahora sale todo.";
   const items = {};
   base.forEach(s => s.ing.forEach(([i]) => { (items[i] = items[i] || []).push(s.n); }));
   const nombres = Object.keys(items).sort((a,b)=>a.localeCompare(b,"es")).concat(D.extras);
   $("#listaCompra").innerHTML = nombres.map(i => {
     const ok = !!D.compra[i], extra = D.extras.includes(i);
-    return `<label class="item ${ok?"tachado":""}"><input type="checkbox" class="check" data-c="${esc(i)}" ${ok?"checked":""}>
-      <div class="t">${esc(i)}${items[i] ? `<small>${items[i].length} snack${items[i].length>1?"s":""}</small>` : ""}</div>
-      ${extra ? `<button class="ico" data-delx="${esc(i)}">✕</button>` : ""}</label>`;
-  }).join("") || `<div class="vacio">Nada en la lista.</div>`;
+    return `<label class="check-row ${ok?"done":""}"><input type="checkbox" data-c="${esc(i)}" ${ok?"checked":""}>
+      <span class="t">${esc(i)}${items[i] ? `<small>para ${items[i].length} snack${items[i].length>1?"s":""}</small>` : ""}</span>
+      ${extra ? `<button type="button" class="icon-btn" data-delx="${esc(i)}" aria-label="Borrar ${esc(i)}">${ICO_X}</button>` : ""}</label>`;
+  }).join("") || `<p class="empty">La lista está vacía.</p>`;
   document.querySelectorAll("[data-c]").forEach(c => c.onchange = () => { D.compra[c.dataset.c] = c.checked; guardar(); pintarCompra(); });
   document.querySelectorAll("[data-delx]").forEach(b => b.onclick = e => { e.preventDefault(); D.extras = D.extras.filter(x => x !== b.dataset.delx); delete D.compra[b.dataset.delx]; guardar(); pintarCompra(); });
 }
-$("#addExtra").onclick = () => { const v = $("#extra").value.trim(); if (v && !D.extras.includes(v)) { D.extras.push(v); guardar(); } $("#extra").value = ""; pintarCompra(); };
-$("#extra").onkeydown = e => { if (e.key === "Enter") $("#addExtra").click(); };
+$("#formExtra").onsubmit = e => { e.preventDefault(); const v = $("#extra").value.trim(); if (v && !D.extras.includes(v)) { D.extras.push(v); guardar(); } $("#extra").value = ""; pintarCompra(); };
 $("#limpiarCompra").onclick = () => { D.compra = {}; guardar(); pintarCompra(); };
 
 // ---------- Hoy ----------
@@ -358,16 +257,15 @@ function pintarHoy(){
   const hoy = D.log.map((l,i)=>Object.assign({i},l)).filter(l => l.dia === hoyStr());
   let p = 0, k = 0;
   $("#listaHoy").innerHTML = hoy.length ? hoy.map(l => { const s = porId(l.id); if (!s) return ""; p += s.prot; k += s.kcal;
-    return `<div class="item"><div class="t">${esc(s.n)}<small>${l.hora} · ${s.prot} g proteína · ${s.kcal} kcal</small></div><button class="ico" data-del="${l.i}">✕</button></div>`; }).join("")
-    : `<div class="vacio">Nada aún. Cuando comas algo, pulsa “Me lo tomo”.</div>`;
+    return `<div class="row"><div class="row__head"><div class="row__open" style="cursor:default">${esc(s.n)}<small>A las ${l.hora}, ${s.prot} g de proteína, ${s.kcal} kcal</small></div><button type="button" class="icon-btn" data-del="${l.i}" aria-label="Borrar">${ICO_X}</button></div></div>`; }).join("")
+    : `<p class="empty">Nada aún. Cuando comas algo, pulsa Me lo tomo.</p>`;
   $("#totProt").textContent = p; $("#totKcal").textContent = k;
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { D.log.splice(+b.dataset.del,1); guardar(); pintarHoy(); });
-  const dias = [];
-  for (let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); dias.push(d); }
-  const nom = ["dom","lun","mar","mié","jue","vie","sáb"];
-  $("#semana").innerHTML = dias.map(d => { const ls = D.log.filter(l => l.dia === hoyStr(d));
-    const pr = ls.reduce((a,l)=>a+((porId(l.id)||{}).prot||0),0);
-    return `<div class="item"><div class="t">${nom[d.getDay()]} ${d.getDate()}</div><small style="color:var(--mut)">${ls.length} snack${ls.length===1?"":"s"} · ${pr} g prot.</small></div>`; }).join("");
+  const nom = ["dom","lun","mar","mié","jue","vie","sáb"], filas = [];
+  for (let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i);
+    const ls = D.log.filter(l => l.dia === hoyStr(d)), pr = ls.reduce((a,l)=>a+((porId(l.id)||{}).prot||0),0);
+    filas.push(`<tr class="${i===0?"today":""}"><td>${nom[d.getDay()]} ${d.getDate()}</td><td>${ls.length}</td><td>${pr} g</td></tr>`); }
+  $("#semana").innerHTML = `<thead><tr><th scope="col">Día</th><th scope="col">Snacks</th><th scope="col">Proteína</th></tr></thead><tbody>${filas.join("")}</tbody>`;
 }
 $("#copiar").onclick = async () => {
   const t = JSON.stringify(D);
