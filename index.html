@@ -101,6 +101,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
+<script src="precios.js"></script>
 <script>
 const MOMENTOS = [["manana","Media mañana"],["tarde","Merienda"],["pre","Antes de entrenar"],["post","Después de entrenar"],["noche","Hambre de noche"]];
 const HAMBRE = [["normal","Algo de hambre"],["mucha","Mucha hambre"]];
@@ -163,6 +164,40 @@ function elegir(){
   actual = pool.find(s => (r -= peso(s)) <= 0) || pool[0];
   vistos.push(actual.id);
 }
+// ---------- Dónde comprarlo ----------
+let verDonde = false;
+const TIENDAS = [["ahorramas","Ahorramas","https://www.ahorramas.com/buscador?q="],["aldi","Aldi","https://www.aldi.es/busqueda.html?query="]];
+const prodDe = ing => PRODUCTOS[ING_PRODUCTO[ing]] || {};
+function oferta(ing, t){
+  const [k, nombre, buscar] = t, key = ING_PRODUCTO[ing], p = prodDe(ing)[k];
+  if (!p) {
+    const q = BUSCA_TIENDA[key] || ing.replace(/\s*\(.*\)$/, "");
+    return `<a class="offer offer--none" href="${buscar}${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="offer__shop">${nombre}</span><span class="offer__n">No lo tengo elegido. Buscar “${esc(q)}”</span></a>`;
+  }
+  return `<a class="offer" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <img class="offer__img" src="${esc(p.img)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer">
+    <span class="offer__shop">${nombre}</span>
+    <span class="offer__n">${esc(p.n)}</span>
+    ${p.p != null ? `<span class="offer__p">${euros(p.p)}</span>` : `<span class="offer__p offer__p--none">Precio solo en tienda</span>`}</a>`;
+}
+function dondeComprar(s){
+  const totales = TIENDAS.map(([k, nombre]) => {
+    let sum = 0, sin = 0; const vistos = new Set();
+    s.ing.forEach(([ing]) => { const key = ING_PRODUCTO[ing]; if (vistos.has(key)) return; vistos.add(key);
+      const p = prodDe(ing)[k]; if (p && p.p != null) sum += p.p; else sin++; });
+    return `<div><dt>Todo en ${nombre}</dt><dd><span class="big">${euros(sum)}</span>${sin ? `<small>sin contar ${sin} cosa${sin>1?"s":""} sin precio</small>` : ""}</dd></div>`;
+  }).join("");
+  return `<section class="donde" id="donde" aria-label="Dónde comprarlo">
+    <dl class="ruled">${totales}</dl>
+    <p class="note">Lo que cuesta el paquete entero, que te dura para varias veces. Precios de las webs de Ahorramas y Aldi del ${PRECIOS_FECHA}; pueden cambiar. Supercor no publica precios en internet.</p>
+    ${s.ing.map(([ing]) => `<div class="buy"><h3 class="buy__ing">${esc(ing)}</h3><div class="buy__row">${TIENDAS.map(t => oferta(ing, t)).join("")}</div></div>`).join("")}
+  </section>`;
+}
+function precioLinea(ing){
+  const P = prodDe(ing), partes = TIENDAS.filter(([k]) => P[k] && P[k].p != null).map(([k, n]) => `${n} ${euros(P[k].p)}`);
+  return partes.join(", ");
+}
+
 function pintarAhora(){
   $("#chipsMomento").innerHTML = MOMENTOS.map(([k,t]) => chip("data-m",k,t,k===momento)).join("");
   $("#chipsHambre").innerHTML = HAMBRE.map(([k,t]) => chip("data-h",k,t,k===hambre)).join("");
@@ -185,7 +220,10 @@ function pintarAhora(){
       <div><dt>Cómo</dt><dd>${esc(s.prep)}</dd></div>
     </dl>
     <p class="why">${esc(s.porque)}</p>
+    <button type="button" class="link link--wide" id="dondeBtn" aria-expanded="${verDonde}" aria-controls="donde">${verDonde ? "Ocultar dónde comprarlo" : "Dónde comprarlo y cuánto cuesta"}</button>
+    ${verDonde ? dondeComprar(s) : ""}
   </article>`;
+  $("#dondeBtn").onclick = () => { verDonde = !verDonde; pintarAhora(); if (verDonde) $("#donde").scrollIntoView({behavior:"smooth", block:"start"}); };
   $("#otro").onclick = () => { anteriores.push(s.id); elegir(); pintarAhora(); };
   if ($("#anterior")) $("#anterior").onclick = () => {
     // vuelve al último que te enseñó (si lo has quitado mientras tanto, salta al de antes)
@@ -249,7 +287,7 @@ function pintarCompra(){
   $("#listaCompra").innerHTML = nombres.map(i => {
     const ok = !!D.compra[i], extra = D.extras.includes(i);
     return `<label class="check-row ${ok?"done":""}"><input type="checkbox" data-c="${esc(i)}" ${ok?"checked":""}>
-      <span class="t">${esc(i)}${items[i] ? `<small>para ${items[i].length} snack${items[i].length>1?"s":""}</small>` : ""}</span>
+      <span class="t">${esc(i)}${items[i] ? `<small>para ${items[i].length} snack${items[i].length>1?"s":""}${precioLinea(i) ? `. ${precioLinea(i)}` : ""}</small>` : ""}</span>
       ${extra ? `<button type="button" class="icon-btn" data-delx="${esc(i)}" aria-label="Borrar ${esc(i)}">${ICO_X}</button>` : ""}</label>`;
   }).join("") || `<p class="empty">La lista está vacía.</p>`;
   document.querySelectorAll("[data-c]").forEach(c => c.onchange = () => { D.compra[c.dataset.c] = c.checked; guardar(); pintarCompra(); });
