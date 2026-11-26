@@ -81,7 +81,7 @@ h2 { font-size: var(--text-xl); line-height: 1.08; color: var(--color-ink); }
 section > h2 { margin-top: var(--space-xl); margin-bottom: var(--space-sm); }
 
 /* ---------- Chips ---------- */
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs) 6px; margin-top: var(--space-md); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
 .chips + .chips { margin-top: var(--space-xs); }
 .chip {
   min-height: 36px;
